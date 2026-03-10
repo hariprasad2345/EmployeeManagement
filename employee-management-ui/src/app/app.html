@@ -1,0 +1,89 @@
+<div class="page">
+  <header>
+    <h1>Employee Management System</h1>
+    <p>Manage employees with .NET API and Angular frontend.</p>
+  </header>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <section class="form-card">
+    <h2>{{ selectedEmployeeId ? 'Edit Employee' : 'Add Employee' }}</h2>
+
+    <form [formGroup]="employeeForm" (ngSubmit)="submit()">
+      <label>
+        First Name
+        <input type="text" formControlName="firstName" />
+      </label>
+
+      <label>
+        Last Name
+        <input type="text" formControlName="lastName" />
+      </label>
+
+      <label>
+        Email
+        <input type="email" formControlName="email" />
+      </label>
+
+      <label>
+        Department
+        <input type="text" formControlName="department" />
+      </label>
+
+      <label>
+        Date Of Joining
+        <input type="date" formControlName="dateOfJoining" />
+      </label>
+
+      <label>
+        Salary
+        <input type="number" formControlName="salary" min="1" />
+      </label>
+
+      <div class="actions">
+        <button type="submit">{{ selectedEmployeeId ? 'Update' : 'Add' }}</button>
+        @if (selectedEmployeeId) {
+          <button type="button" class="secondary" (click)="cancelEdit()">Cancel</button>
+        }
+      </div>
+    </form>
+  </section>
+
+  <section class="table-card">
+    <h2>Employees</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Joining Date</th>
+          <th>Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (employee of employees; track employee.id) {
+          <tr>
+            <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.department }}</td>
+            <td>{{ employee.dateOfJoining }}</td>
+            <td>{{ employee.salary | number:'1.0-0' }}</td>
+            <td class="row-actions">
+              <button type="button" class="secondary" (click)="edit(employee)">Edit</button>
+              <button type="button" class="danger" (click)="remove(employee.id)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">No employees yet.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>
